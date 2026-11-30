@@ -12,6 +12,7 @@
       Please change your configuration to rename the variable (`{{ item.old }}` -> `{{ item.new }}`).
   when: "lookup('ansible.builtin.varnames', ('^' + item.old + '$'), wantlist=True) | length > 0"
   with_items:
+    - { "old": "vector_arch", "new": "vector_architecture" }
     - { "old": "vector_container_image_distribution", "new": "vector_distro_variant" }
     - { "old": "vector_container_api_bind_port", "new": "vector_container_api_host_bind_port" }
     - { "old": "vector_debugging_enabled", "new": "vector_environment_variables_debugging_enabled" }
@@ -28,9 +29,9 @@
 - name: Fail if Vector architecture is not supported
   ansible.builtin.fail:
     msg: >-
-      Your configuration specifies a CPU architecture (`{{ vector_arch }}`) which is not currently supported.
+      Your configuration specifies a CPU architecture (`{{ vector_architecture }}`) which is not currently supported.
       This Vector role also does not support self-building yet, so it's not possible to make use of it.
-  when: "vector_arch not in ['amd64', 'arm64']"
+  when: "vector_architecture not in ['amd64', 'arm64']"
 
 - name: Fail if Vector journald source is enabled on an image without journalctl
   ansible.builtin.fail:
