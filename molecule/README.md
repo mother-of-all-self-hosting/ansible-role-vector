@@ -43,7 +43,7 @@ pip3 install -r ./molecule/requirements.txt
 
 ## Scenarios
 
-Currently there is one testing scenario available.
+Currently these testing scenarios are available:
 
 ### `default`
 
@@ -59,6 +59,10 @@ Deploys Vector and then pushes an event all the way through the pipeline the rol
 - systemd has not restarted the unit — `Restart=always` would otherwise report a crash-looping container as `active`
 
 An unconfigured `timberio/vector` image exits immediately with code 78 (`Config file not found in path`) and ships no fallback configuration, so none of the above can pass against an instance the role did not configure.
+
+### `default-stale-container`
+
+Tests that Vector is still considered to need a restart when its configuration changed, but the service was not restarted afterwards (e.g. because a previous run failed midway).
 
 ## Running
 

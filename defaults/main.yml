@@ -408,6 +408,9 @@ vector_configuration_extension: "{{ vector_configuration_extension_yaml | from_y
 # You most likely don't need to touch this variable. Instead, see `vector_configuration_yaml`.
 vector_configuration: "{{ vector_configuration_yaml | from_yaml | combine(vector_configuration_extension, recursive=true) }}"
 
+# Specify the timezone
+vector_environment_variables_tz: UTC
+
 # Controls Vector's log verbosity by setting the `VECTOR_LOG` environment variable.
 # When enabled, the log level is raised to `debug`.
 vector_environment_variables_debugging_enabled: false
