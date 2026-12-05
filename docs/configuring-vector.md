@@ -142,16 +142,22 @@ prometheus_config_scrape_configs_additional:
 
 ### Exposing the API (optional)
 
-Vector ships a GraphQL API (with a `/health` endpoint and an interactive `/playground`) that powers `vector top` / `vector tap`. It is disabled by default. To enable it and expose it publicly through Traefik, set a hostname as below:
+Vector ships a gRPC observability API (with an HTTP `/health` endpoint on the same port) that powers `vector top` / `vector tap`. It is disabled by default. To enable it, add the following configuration to your `vars.yml` file:
 
 ```yaml
 vector_api_enabled: true
+```
 
+To use `vector top` or `vector tap`, log in to the server with SSH and run them inside the container, e.g. `docker exec -it vector vector top` (or how you/your playbook named the container, e.g. `mash-vector`). If you changed `vector_container_api_port`, pass `--url http://127.0.0.1:PORT` as well.
+
+To expose the `/health` endpoint publicly through Traefik, set a hostname as below:
+
+```yaml
 vector_hostname: example.com
 vector_path_prefix: /vector
 ```
 
-It will expose the API at `https://example.com/vector`.
+It will serve the health check at `https://example.com/vector/health`.
 
 >[!WARNING]
 > The API has no authentication of its own. Whenever you expose it publicly, it is recommended to protect it with HTTP Basic Authentication:

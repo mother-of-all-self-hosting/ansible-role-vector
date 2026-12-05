@@ -9,8 +9,8 @@
 data_dir: {{ vector_data_dir | to_json }}
 
 {% if vector_api_enabled %}
-# Vector's GraphQL API (powers `vector top`/`vector tap`, exposes `/health`, and
-# serves an interactive `/playground` while the API is enabled).
+# Vector's observability API: gRPC (powers `vector top`/`vector tap`) plus an
+# HTTP `/health` endpoint, both on this address.
 # The API has no authentication; secure it via a reverse proxy when exposing it.
 api:
   enabled: true
