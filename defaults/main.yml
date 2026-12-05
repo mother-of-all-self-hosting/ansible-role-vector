@@ -19,6 +19,7 @@ vector_data_path: "{{ vector_base_path }}/data"
 
 # renovate: datasource=docker depName=timberio/vector versioning=semver
 vector_version: 0.63.0
+
 vector_architecture: amd64
 
 vector_uid: ""
