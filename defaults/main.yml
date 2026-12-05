@@ -226,11 +226,11 @@ vector_container_cleanup_command: |
   echo "Failed to remove stale container {{ vector_identifier }} after {{ vector_container_cleanup_timeout_seconds }} attempts" >&2;
   exit 1
 
-# Controls Vector's GraphQL API.
+# Controls Vector's observability API.
 #
 # The API is disabled by default (matching Vector's upstream default).
-# When enabled, Vector exposes an HTTP `/health` endpoint, a GraphQL endpoint,
-# and an interactive `/playground`. It powers `vector top`/`vector tap`.
+# When enabled, Vector serves a gRPC API and an HTTP `/health` endpoint on
+# `vector_container_api_port`. It powers `vector top`/`vector tap`.
 #
 # The API has no authentication of its own. When exposing it, secure it via a
 # reverse proxy (see `vector_container_labels_api_middleware_basic_auth_*`).
