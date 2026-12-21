@@ -16,6 +16,8 @@
     - { "old": "vector_container_image_distribution", "new": "vector_distro_variant" }
     - { "old": "vector_container_api_bind_port", "new": "vector_container_api_host_bind_port" }
     - { "old": "vector_debugging_enabled", "new": "vector_environment_variables_debugging_enabled" }
+    - { "old": "vector_http_header_xss_protection", "new": "<removed> (deprecated; use vector_http_header_content_security_policy instead)" }
+    - { "old": "vector_floc_optout_enabled", "new": "<removed> (FLoC opt-out setting is obsolete)" }
 
 - name: Fail if required Vector settings not defined
   ansible.builtin.fail:
